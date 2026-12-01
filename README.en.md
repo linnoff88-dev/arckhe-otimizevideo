@@ -7,7 +7,7 @@ CLI that takes a long video (class, podcast, lecture — 20 to 30 min) and retur
 
 ## 📖 User guide
 
-Complete guide (landing page + step-by-step): **https://linnoff88-dev.github.io/arckhe-/guia/en/**
+Complete guide (landing page + step-by-step): **https://linnoff88-dev.github.io/arckhe-otimizevideo/guia/en/**
 
 ## 1. What it does
 
@@ -73,7 +73,7 @@ python3 otv.py run <url-ou-caminho-do-video> --modo A --alvo 120
 ```
 
 This runs the entire pipeline (ingest → transcribe → scenes → score → select → render)
-and writes the result to `~/projetos/output/otimizevideo/<id>/output.mp4` (`<id>` is the
+and writes the result to `~/projetos/output/arckhe-otimizevideo/<id>/output.mp4` (`<id>` is the
 YouTube video ID, or the normalized filename when the source is local). The same
 `output.mp4`, along with `plan.json`, `notas.json`, `unidades.json`, and `custos.json`, is also
 saved in `trabalho/<id>/` (the intermediate working directory).

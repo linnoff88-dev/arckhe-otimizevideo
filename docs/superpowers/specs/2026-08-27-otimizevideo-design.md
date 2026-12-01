@@ -22,7 +22,7 @@ de tempos (EDL). Cada fase tem provedor trocável por configuraçêo.
 | Formato de saída | 16:9 igual ao original; 9:16 fica pra depois |
 | Narraçêo (modo B) | ARCKHÉvox / chatterbox, voz `rachel` (default global) |
 | Forma de entrega | CLI Python em fases (`otv`) nesta pasta; skill fina por cima depois |
-| Saída | `~/projetos/output/otimizevideo/<id>/` |
+| Saída | `~/projetos/output/arckhe-otimizevideo/<id>/` |
 | Lote | um vídeo por vez (lista/playlist depois) |
 | Keys | carregadas em runtime de `~/projetos/openpcbotv2/.env` / `~/projetos/wifi/.env`; nunca copiadas nem impressas |
 
@@ -240,7 +240,7 @@ tokens/segundos reportados por cada provedor num `custos.json`.
 ## 7. Estrutura
 
 ```
-otimizevideo/
+arckhe-otimizevideo/
   otv.py  config.yaml  requirements.txt  README.md
   otv/  fases/{ingest,transcrever,unidades,cenas,pontuar,selecionar,render,narrar}.py
         provedores/{base,groq_whisper,whisper_local,whisperx,openrouter,gemini_video,ARCKHÉvox,elevenlabs}.py
@@ -248,7 +248,7 @@ otimizevideo/
   prompts/{pontuar.md,classificar.md,narrar.md}
   tests/  (fixtures pequenas: transcript sintético, notas sintéticas → plan esperado)
   docs/superpowers/{specs,plans}/   docs/pesquisa-provedores-2026-08-27.md
-  trabalho/<id>/   (artefatos intermediários; saída final copiada pra ~/projetos/output/otimizevideo/<id>/)
+  trabalho/<id>/   (artefatos intermediários; saída final copiada pra ~/projetos/output/arckhe-otimizevideo/<id>/)
 ```
 
 ## 8. Erros e limites
@@ -280,7 +280,7 @@ dentro do frame (só descarte de cena por enquanto), diarizaçêo.
 
 Spike descartável rodou ingest → Groq → unidades → pontuaçêo → seleçêo → ffmpeg. Resultado:
 **1206 s → 113,5 s, 18 segmentos, custo ≈ US$0,03, render 45 s.** Saída em
-`~/projetos/output/otimizevideo/dQYKcjvXhIY/output.mp4`. O que muda no design:
+`~/projetos/output/arckhe-otimizevideo/dQYKcjvXhIY/output.mp4`. O que muda no design:
 
 1. **`z-ai/glm-5.3-flash` no OpenRouter nêo permite desligar reasoning** ("Reasoning is mandatory
    for this endpoint"). Sem controle, levou > 13 min e nêo respondeu. Com `reasoning: {effort: "low"}`

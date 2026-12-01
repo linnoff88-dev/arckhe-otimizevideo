@@ -18,7 +18,7 @@
 - OpenRouter com modelos `z-ai/glm-5.*-flash`: sempre enviar `"reasoning": {"effort": "low"}` (reasoning nêo pode ser desligado) e `max_tokens ≥ 20000`.
 - Timestamps de palavras sêo normalizados para monotônicos antes de qualquer uso (spec §11.4).
 - `min_segmento_s` aplica-se **depois** do snap (spec §11.4).
-- Saída final copiada para `~/projetos/output/otimizevideo/<id>/`; intermediários ficam em `trabalho/<id>/` (gitignored).
+- Saída final copiada para `~/projetos/output/arckhe-otimizevideo/<id>/`; intermediários ficam em `trabalho/<id>/` (gitignored).
 - Commits neste repo com autor `linnoff88-dev <linnoff88-dev@gmail.com>` (já configurado localmente). Commit ao fim de cada task.
 - Testes unitários nêo acessam rede nem GPU; provedores externos só em testes marcados `@pytest.mark.integracao`.
 
@@ -27,7 +27,7 @@
 ## Estrutura de arquivos
 
 ```
-otimizevideo/
+arckhe-otimizevideo/
   otv.py                       # CLI (argparse, subcomandos) — Task 11
   config.yaml                  # slots + parâmetros de seleçêo — Task 1
   requirements.txt             # Task 1
@@ -1725,7 +1725,7 @@ git add otv.py README.md tests && git commit -m "feat: CLI otv (run, fases, stat
 - [ ] **Step 1: Modo A completo com defaults**
 
 Run: `python otv.py run "https://www.youtube.com/watch?v=dQYKcjvXhIY" --modo A --forcar`
-Esperado: `[render] trabalho/dQYKcjvXhIY/output.mp4`; `status` mostra `plan` entre 90 e 150 s, primeiro segmento contendo a unidade 0 (gancho), nenhum segmento < 3 s, média ≥ 6 s por segmento. Copiado para `~/projetos/output/otimizevideo/dQYKcjvXhIY/output.mp4`.
+Esperado: `[render] trabalho/dQYKcjvXhIY/output.mp4`; `status` mostra `plan` entre 90 e 150 s, primeiro segmento contendo a unidade 0 (gancho), nenhum segmento < 3 s, média ≥ 6 s por segmento. Copiado para `~/projetos/output/arckhe-otimizevideo/dQYKcjvXhIY/output.mp4`.
 
 - [ ] **Step 2: Custo**
 
