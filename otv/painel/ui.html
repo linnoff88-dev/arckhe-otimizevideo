@@ -1,160 +1,35 @@
-<!doctype html>
-<html lang="pt-BR">
-<head>
-<link rel="icon" href="/capa/favicon.ico" type="image/x-icon">
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>otv — painel</title>
-<style>
-:root{--bg:#0d0b08;--card:#16120c;--linha:#2a2118;--txt:#e9e6df;--fraco:#9a9186;
-      --ambar:#6C67BD;--ambar2:#aa85b1;--ok:#5fbf7f;--erro:#e06b5c;--mono:ui-monospace,"JetBrains Mono",Menlo,monospace}
-*{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--txt);font:15px/1.5 system-ui,-apple-system,Segoe UI,sans-serif}
-header{padding:18px 20px;border-bottom:1px solid var(--linha);display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
-h1{margin:0;font-size:19px;letter-spacing:.5px}
-h1 b{color:var(--ambar)}
-.sub{color:var(--fraco);font-size:13px}
-main{max-width:1080px;margin:0 auto;padding:20px}
-.card{background:var(--card);border:1px solid var(--linha);border-radius:10px;padding:16px;margin-bottom:18px}
-label{display:block;font-size:12px;text-transform:uppercase;letter-spacing:.7px;color:var(--fraco);margin-bottom:5px}
-input,select{background:#0a0805;border:1px solid var(--linha);color:var(--txt);border-radius:7px;
-             padding:9px 11px;font:14px var(--mono);width:100%}
-input:focus,select:focus{outline:none;border-color:var(--ambar)}
-.linha{display:flex;gap:12px;flex-wrap:wrap;align-items:flex-end}
-.linha>div{flex:1;min-width:120px}
-.linha>div.larga{flex:4;min-width:260px}
-button{background:var(--ambar);color:#0a0a14;border:0;border-radius:7px;padding:10px 18px;
-       font-weight:700;font-size:14px;cursor:pointer;white-space:nowrap}
-button:hover{background:var(--ambar2)}
-button.sec{background:transparent;color:var(--ambar);border:1px solid var(--linha);font-weight:600;padding:7px 12px;font-size:13px}
-button.sec:hover{border-color:var(--ambar);background:#1e1710}
-button:disabled{opacity:.45;cursor:not-allowed}
-.chk{display:flex;align-items:center;gap:7px;font-size:13px;color:var(--fraco)}
-.chk input{width:auto}
-pre.log{background:#080604;border:1px solid var(--linha);border-radius:7px;padding:12px;
-        font:12.5px/1.55 var(--mono);color:#cfc7bb;max-height:340px;overflow:auto;white-space:pre-wrap;margin:0}
-.rodada{display:flex;gap:14px;border-top:1px solid var(--linha);padding:16px 0}
-.rodada:first-of-type{border-top:0}
-.rodada img{width:150px;height:84px;object-fit:cover;border-radius:6px;background:#000;flex:none}
-.semthumb{width:150px;height:84px;border-radius:6px;background:#0a0805;border:1px dashed var(--linha);flex:none}
-.rodada .corpo{flex:1;min-width:0}
-.tit{font-weight:600;margin-bottom:3px}
-.meta{color:var(--fraco);font-size:12.5px;font-family:var(--mono)}
-.manchete{color:var(--ambar2);font-size:13.5px;margin:6px 0}
-.tags{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
-.tag{font:11px var(--mono);border:1px solid var(--linha);border-radius:20px;padding:2px 9px;color:var(--fraco)}
-.tag.on{color:var(--ambar);border-color:#5a4526}
-.acoes{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px;align-items:center}
-video{width:100%;max-width:520px;border-radius:8px;margin-top:10px;background:#000;display:block}
-.est{font:11px var(--mono);border-radius:20px;padding:2px 10px;border:1px solid}
-.est.rodando{color:var(--ambar);border-color:var(--ambar)}
-.est.ok{color:var(--ok);border-color:#2c5c3c}
-.est.erro{color:var(--erro);border-color:#5c322c}
-.est.na_fila,.est.cancelado{color:var(--fraco);border-color:var(--linha)}
-.editor{border-top:1px dashed var(--linha);margin-top:12px;padding-top:12px}
-.seg{display:flex;gap:9px;align-items:center;padding:5px 0;border-bottom:1px solid #1d1710;font-size:13px}
-.seg:last-of-type{border-bottom:0}
-.seg input[type=number]{width:78px;padding:5px 7px;font:12.5px var(--mono)}
-.seg input[type=checkbox]{width:auto}
-.seg .txt{flex:1;min-width:0;color:var(--fraco);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.seg .vis{font:11px var(--mono);color:var(--ambar);width:96px;flex:none}
-.seg.fora{opacity:.4}
-.seg.fora .txt{text-decoration:line-through}
-.editor .topo{display:flex;gap:10px;align-items:flex-end;margin-bottom:10px}
-.editor .topo>div{flex:1}
-.total{font:12px var(--mono);color:var(--fraco);margin:10px 0}
-.vazio{color:var(--fraco);padding:14px 0}
-.aviso{color:var(--erro);font-size:13px;margin-top:8px;min-height:18px}
-.dica{color:var(--fraco);font-size:12.5px;margin-top:8px;line-height:1.45}
-.dica b{color:var(--ambar2);font-weight:600}
-
-/* === ARCKHÉ Responsive === */
-@media (max-width: 768px) {
-    body { font-size: 15px; }
-    .wrap, .container, .maxw { padding: 0 1rem; }
-    h1 { font-size: 1.8rem; }
-    h2 { font-size: 1.4rem; }
-    h3 { font-size: 1.2rem; }
-    .grid, .cols { grid-template-columns: 1fr; }
-    .nav, .menu { flex-wrap: wrap; }
-    .btn, .cta { width: 100%; text-align: center; }
-    .hero, .banner { padding: 2rem 1rem; }
-    table { display: block; overflow-x: auto; }
-    pre { font-size: 0.8rem; overflow-x: auto; }
-    img, video { max-width: 100%; height: auto; }
-}
-@media (max-width: 480px) {
-    body { font-size: 14px; }
-    h1 { font-size: 1.5rem; }
-    h2 { font-size: 1.2rem; }
-    .grid, .cols { grid-template-columns: 1fr; }
-    .btn, .cta { padding: 0.7rem 1rem; }
-}
-@media (min-width: 1200px) {
-    .wrap, .container { max-width: 1100px; margin: 0 auto; }
-}
-/* Viewport meta (se não existir) */
-
-</style>
-</head>
-<body>
-<header>
-  <h1>otv <b>·</b> painel</h1>
-  <span class="sub" id="sub">carregando…</span>
-</header>
-<main>
-
-<div class="card">
-  <div class="linha">
-    <div class="larga">
-      <label>Fonte — URL do YouTube ou caminho do vídeo</label>
-      <input id="fonte" placeholder="https://youtube.com/watch?v=… ou /home/você/videos/aula.mp4" autocomplete="off">
-    </div>
-    <div style="max-width:330px">
-      <label>Modo</label>
-      <select id="modo">
-        <option value="A">A — fala original, apresentador incluso</option>
-        <option value="N">N — vídeo inteiro, narraçêo regravada</option>
-        <option value="B">B — sem apresentador: slide, demo e gráfico</option>
-        <option value="C">C — só demo de tela e gráfico</option>
-      </select>
-    </div>
-    <div style="max-width:110px">
-      <label>Alvo (s)</label>
-      <input id="alvo" type="number" min="15" step="5" value="120">
-    </div>
-    <div style="max-width:150px">
-      <label>Visual</label>
-      <select id="visual"><option value="">(config)</option><option>local</option><option>glm</option><option>gemini</option><option>claude_cli</option></select>
-    </div>
-    <div style="flex:none"><button id="rodar">Rodar</button></div>
-  </div>
-  <div class="acoes">
-    <span class="chk"><input type="checkbox" id="substituir"><label for="substituir" style="margin:0;text-transform:none;letter-spacing:0">A+ — trocar o apresentador por ilustraçêo gerada</label></span>
-    <span class="chk"><input type="checkbox" id="abertura"><label for="abertura" style="margin:0;text-transform:none;letter-spacing:0">abertura</label></span>
-    <span class="chk"><input type="checkbox" id="forcar"><label for="forcar" style="margin:0;text-transform:none;letter-spacing:0">--forcar (refaz tudo, custa de novo)</label></span>
-  </div>
-  <div class="dica" id="dica"></div>
-  <div class="aviso" id="aviso"></div>
-</div>
-
-<div class="card" id="cardjob" hidden>
-  <div class="acoes" style="margin:0 0 10px">
-    <span class="est" id="jobest">—</span>
-    <strong id="jobrot" style="font:13px var(--mono)"></strong>
-    <button class="sec" id="cancelar">cancelar</button>
-  </div>
-  <pre class="log" id="log"></pre>
-</div>
-
-<div class="card">
-  <label style="margin-bottom:12px">Já rodou</label>
-  <div id="rodadas"><div class="vazio">carregando…</div></div>
-</div>
-
-</main>
-<script>
-const T = new URLSearchParams(location.search).get('t');
+<!doctype html> <html lang="pt-BR"> <head> <script> (function () {
+    try {
+      var html = document.documentElement;
+      var DEF = { theme: 'papel', font: 'serif', fontScale: 100, lineWidth: 66 };
+      var p = clone(DEF);
+      function clone(o) { var r = {}; for (var x in o) r[x] = o[x]; return r; }
+      try {
+        var raw = localStorage.getItem('arckhe.prefs');
+        if (raw) {
+          var parsed = JSON.parse(raw);
+          if (parsed && typeof parsed === 'object') {
+            for (var k in DEF) if (parsed[k] != null) p[k] = parsed[k];
+          }
+        }
+      } catch (e) { p = clone(DEF); }
+      var THEMES = { 'papel': { attr: 'papel', cs: 'light' }, 'sepia': { attr: 'sepia', cs: 'light' }, 'escuro': { attr: 'escuro', cs: 'dark' }, 'dark': { attr: 'escuro', cs: 'dark' } };
+      var t = THEMES[p.theme] || THEMES['papel'];
+      html.setAttribute('data-theme', t.attr);
+      html.style.colorScheme = t.cs;
+      var font = (p.font === 'sans' || p.font === 'hyperlegible') ? p.font : 'serif';
+      html.setAttribute('data-font', font);
+      var s = html.style;
+      var scale = (+p.fontScale || 100);
+      s.setProperty('--fontscale', scale + '%');
+      html.setAttribute('data-fontscale', String(scale));
+      var lw = (+p.lineWidth || 66);
+      s.setProperty('--measure', lw + 'ch');
+      html.setAttribute('data-line-width', lw <= 62 ? 'estreito' : (lw >= 70 ? 'largo' : 'medio'));
+    } catch (err) {
+      try { document.documentElement.setAttribute('data-theme', 'papel'); document.documentElement.style.colorScheme = 'light'; } catch (e) {}
+    }
+  })(); </script> <link rel="icon" href="/capa/favicon.ico" type="image/x-icon"> <meta charset="utf-8"> <meta name="viewport" content="width=device-width,initial-scale=1"> <title>otv — painel</title> <style>:root{--bg:#0d0b08;--card:#16120c;--linha:#2a2118;--txt:#e9e6df;--fraco:#9a9186;--ambar:#6C67BD;--ambar2:#aa85b1;--ok:#5fbf7f;--erro:#e06b5c;--mono:ui-monospace,"JetBrains Mono",Menlo,monospace}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--txt);font:15px/1.5 system-ui,-apple-system,Segoe UI,sans-serif}header{padding:18px 20px;border-bottom:1px solid var(--linha);display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}h1{margin:0;font-size:19px;letter-spacing:.5px}h1 b{color:var(--ambar)}.sub{color:var(--fraco);font-size:13px}main{max-width:1080px;margin:0 auto;padding:20px}.card{background:var(--card);border:1px solid var(--linha);border-radius:10px;padding:16px;margin-bottom:18px}label{display:block;font-size:12px;text-transform:uppercase;letter-spacing:.7px;color:var(--fraco);margin-bottom:5px}input,select{background:#0a0805;border:1px solid var(--linha);color:var(--txt);border-radius:7px;padding:9px 11px;font:14px var(--mono);width:100%}input:focus,select:focus{outline:0;border-color:var(--ambar)}.linha{display:flex;gap:12px;flex-wrap:wrap;align-items:flex-end}.linha>div{flex:1;min-width:120px}.linha>div.larga{flex:4;min-width:260px}button{background:var(--ambar);color:#0a0a14;border:0;border-radius:7px;padding:10px 18px;font-weight:700;font-size:14px;cursor:pointer;white-space:nowrap}button:hover{background:var(--ambar2)}button.sec{background:0 0;color:var(--ambar);border:1px solid var(--linha);font-weight:600;padding:7px 12px;font-size:13px}button.sec:hover{border-color:var(--ambar);background:#1e1710}button:disabled{opacity:.45;cursor:not-allowed}.chk{display:flex;align-items:center;gap:7px;font-size:13px;color:var(--fraco)}.chk input{width:auto}pre.log{background:#080604;border:1px solid var(--linha);border-radius:7px;padding:12px;font:12.5px/1.55 var(--mono);color:#cfc7bb;max-height:340px;overflow:auto;white-space:pre-wrap;margin:0}.rodada{display:flex;gap:14px;border-top:1px solid var(--linha);padding:16px 0}.rodada:first-of-type{border-top:0}.rodada img{width:150px;height:84px;object-fit:cover;border-radius:6px;background:#000;flex:none}.semthumb{width:150px;height:84px;border-radius:6px;background:#0a0805;border:1px dashed var(--linha);flex:none}.rodada .corpo{flex:1;min-width:0}.tit{font-weight:600;margin-bottom:3px}.meta{color:var(--fraco);font-size:12.5px;font-family:var(--mono)}.manchete{color:var(--ambar2);font-size:13.5px;margin:6px 0}.tags{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}.tag{font:11px var(--mono);border:1px solid var(--linha);border-radius:20px;padding:2px 9px;color:var(--fraco)}.tag.on{color:var(--ambar);border-color:#5a4526}.acoes{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px;align-items:center}video{width:100%;max-width:520px;border-radius:8px;margin-top:10px;background:#000;display:block}.est{font:11px var(--mono);border-radius:20px;padding:2px 10px;border:1px solid}.est.rodando{color:var(--ambar);border-color:var(--ambar)}.est.ok{color:var(--ok);border-color:#2c5c3c}.est.erro{color:var(--erro);border-color:#5c322c}.est.cancelado,.est.na_fila{color:var(--fraco);border-color:var(--linha)}.editor{border-top:1px dashed var(--linha);margin-top:12px;padding-top:12px}.seg{display:flex;gap:9px;align-items:center;padding:5px 0;border-bottom:1px solid #1d1710;font-size:13px}.seg:last-of-type{border-bottom:0}.seg input[type=number]{width:78px;padding:5px 7px;font:12.5px var(--mono)}.seg input[type=checkbox]{width:auto}.seg .txt{flex:1;min-width:0;color:var(--fraco);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.seg .vis{font:11px var(--mono);color:var(--ambar);width:96px;flex:none}.seg.fora{opacity:.4}.seg.fora .txt{text-decoration:line-through}.editor .topo{display:flex;gap:10px;align-items:flex-end;margin-bottom:10px}.editor .topo>div{flex:1}.total{font:12px var(--mono);color:var(--fraco);margin:10px 0}.vazio{color:var(--fraco);padding:14px 0}.aviso{color:var(--erro);font-size:13px;margin-top:8px;min-height:18px}.dica{color:var(--fraco);font-size:12.5px;margin-top:8px;line-height:1.45}.dica b{color:var(--ambar2);font-weight:600}@media (max-width:768px){body{font-size:15px}.container,.maxw,.wrap{padding:0 1rem}h1{font-size:1.8rem}h2{font-size:1.4rem}h3{font-size:1.2rem}.cols,.grid{grid-template-columns:1fr}.menu,.nav{flex-wrap:wrap}.btn,.cta{width:100%;text-align:center}.banner,.hero{padding:2rem 1rem}table{display:block;overflow-x:auto}pre{font-size:.8rem;overflow-x:auto}img,video{max-width:100%;height:auto}}@media (max-width:480px){body{font-size:14px}h1{font-size:1.5rem}h2{font-size:1.2rem}.cols,.grid{grid-template-columns:1fr}.btn,.cta{padding:.7rem 1rem}}@media (min-width:1200px){.container,.wrap{max-width:1100px;margin:0 auto}}/* arckhe-reading-controls */html[data-theme=papel] body{background:#F6F1E7;color:#2A2620}html[data-theme=sepia] body{background:#ECE0C9;color:#43331F}html[data-theme=escuro] body{background:#0E0D14;color:#ECE6D9}html[data-font=sans]{--serif:var(--sans)}html[data-font=hyperlegible]{--serif:"Atkinson Hyperlegible",system-ui,sans-serif;--sans:"Atkinson Hyperlegible",system-ui,sans-serif}html[data-fontscale="112"]{zoom:1.12}html[data-fontscale="125"]{zoom:1.25}html[data-fontscale="90"]{zoom:.9}html[data-font=serif] body{font-family:var(--serif,Georgia,"Times New Roman",serif)}html[data-font=sans] body{font-family:var(--sans,system-ui,Segoe UI,Roboto,sans-serif)}html[data-line-width="62"],html[data-line-width=estreito] main,html[data-line-width="62"] .wrap,html[data-line-width="62"] .container,html[data-line-width="62"] .content{max-width:54ch;margin-left:auto;margin-right:auto}html[data-line-width="70"],html[data-line-width=largo] main,html[data-line-width="70"] .wrap,html[data-line-width="70"] .container,html[data-line-width="70"] .content{max-width:78ch;margin-left:auto;margin-right:auto}.rc-panel{position:fixed;left:14px;bottom:14px;z-index:9998;display:flex;flex-wrap:wrap;gap:4px;max-width:min(560px,calc(100vw - 28px));padding:6px;border-radius:12px;background:color-mix(in srgb,var(--bg,#0E0D14) 85%,transparent);border:1px solid var(--line,#2A2637);backdrop-filter:blur(8px)}.rc-group{display:flex;overflow:hidden;border:1px solid var(--line,#2A2637);border-radius:8px}.rc-btn{background:transparent;border:0;border-right:1px solid var(--line,#2A2637);color:var(--muted,#948DA6);font:600 11px/1 var(--mono,ui-monospace,monospace);letter-spacing:.04em;padding:6px 9px;cursor:pointer}.rc-group .rc-btn:last-child{border-right:0}.rc-btn:hover{color:var(--ink,#ECE6D9);background:rgba(128,128,128,.14)}.rc-btn.is-active,.rc-btn[aria-pressed=true]{background:var(--accent,#6C67BD);color:var(--accent-ink,#FFFFFF)}@media(max-width:640px){.rc-panel{left:8px;right:8px;max-width:none}}</style> </head> <body> <header> <h1>otv <b>·</b> painel</h1> <span class="sub" id="sub">carregando…</span> </header> <main> <div class="card"> <div class="linha"> <div class="larga"> <label>Fonte — URL do YouTube ou caminho do vídeo</label> <input id="fonte" placeholder="https://youtube.com/watch?v=… ou /home/você/videos/aula.mp4" autocomplete="off"> </div> <div style="max-width:330px"> <label>Modo</label> <select id="modo"> <option value="A">A — fala original, apresentador incluso</option> <option value="N">N — vídeo inteiro, narração regravada</option> <option value="B">B — sem apresentador: slide, demo e gráfico</option> <option value="C">C — só demo de tela e gráfico</option> </select> </div> <div style="max-width:110px"> <label>Alvo (s)</label> <input id="alvo" type="number" min="15" step="5" value="120"> </div> <div style="max-width:150px"> <label>Visual</label> <select id="visual"><option value="">(config)</option><option>local</option><option>glm</option><option>gemini</option><option>claude_cli</option></select> </div> <div style="flex:none"><button id="rodar">Rodar</button></div> </div> <div class="acoes"> <span class="chk"><input type="checkbox" id="substituir"><label for="substituir" style="margin:0;text-transform:none;letter-spacing:0">A+ — trocar o apresentador por ilustração gerada</label></span> <span class="chk"><input type="checkbox" id="abertura"><label for="abertura" style="margin:0;text-transform:none;letter-spacing:0">abertura</label></span> <span class="chk"><input type="checkbox" id="forcar"><label for="forcar" style="margin:0;text-transform:none;letter-spacing:0">--forcar (refaz tudo, custa de novo)</label></span> </div> <div class="dica" id="dica"></div> <div class="aviso" id="aviso"></div> </div> <div class="card" id="cardjob" hidden> <div class="acoes" style="margin:0 0 10px"> <span class="est" id="jobest">—</span> <strong id="jobrot" style="font:13px var(--mono)"></strong> <button class="sec" id="cancelar">cancelar</button> </div> <pre class="log" id="log"></pre> </div> <div class="card"> <label style="margin-bottom:12px">Já rodou</label> <div id="rodadas"><div class="vazio">carregando…</div></div> </div> </main> <script> const T = new URLSearchParams(location.search).get('t');
 const url = p => p + (T ? (p.includes('?') ? '&' : '?') + 't=' + encodeURIComponent(T) : '');
 const $ = i => document.getElementById(i);
 const esc = s => (s||'').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
@@ -216,7 +91,7 @@ function cardRodada(r){
     <div class="tags">${tags}</div>
     <div class="acoes">
       ${r.tem_saida ? `<button class="sec" data-ver="${esc(r.id)}">${aberta ? 'fechar' : 'ver corte'}</button>` : ''}
-      ${r.plano ? `<button class="sec" data-editar="${esc(r.id)}">${editando === r.id ? 'fechar ediçêo' : 'editar corte'}</button>` : ''}
+      ${r.plano ? `<button class="sec" data-editar="${esc(r.id)}">${editando === r.id ? 'fechar edição' : 'editar corte'}</button>` : ''}
       <button class="sec" data-refazer="${esc(r.id)}" data-fase="selecionar">re-selecionar (US$0)</button>
       <button class="sec" data-refazer="${esc(r.id)}" data-fase="render">re-render (US$0)</button>
     </div>
@@ -228,11 +103,11 @@ function cardRodada(r){
 async function atualizar(){
   let d;
   try{ d = await api('/api/rodadas'); }
-  catch(e){ $('sub').textContent = 'sem conexêo com o servidor'; return; }
+  catch(e){ $('sub').textContent = 'sem conexão com o servidor'; return; }
 
   const rodando = d.jobs.find(j => j.estado === 'rodando');
   const naFila = d.jobs.filter(j => j.estado === 'na_fila').length;
-  $('sub').textContent = `${d.rodadas.length} rodadas · ${rodando ? '1 job rodando' : 'ocioso'}${naFila ? ` · ${naFila} na fila` : ''} · pontuaçêo ${d.cfg.pontuacao}`;
+  $('sub').textContent = `${d.rodadas.length} rodadas · ${rodando ? '1 job rodando' : 'ocioso'}${naFila ? ` · ${naFila} na fila` : ''} · pontuação ${d.cfg.pontuacao}`;
 
   if(!jobAtivo && rodando){ jobAtivo = rodando.job; posLog = 0; $('log').textContent = ''; }
   const j = d.jobs.find(x => x.job === jobAtivo);
@@ -254,7 +129,7 @@ async function atualizar(){
   }
 
   // só redesenha a lista quando algo mudou de verdade: redesenhar a cada 2s recriaria o
-  // <video> aberto e cortaria a reproduçêo no meio.
+  // <video> aberto e cortaria a reprodução no meio.
   const nova = JSON.stringify([d.rodadas, [...abertas].sort(), editando]);
   if(nova === assinatura) return;
   assinatura = nova;
@@ -275,33 +150,33 @@ async function atualizar(){
   if(editando) abrirEditor(editando);
 }
 
-// A/B/C/N e o A+ dependem de classificaçêo visual por modelo. O slot 'local' só distingue
-// "tem rosto" de "nêo tem" — pedir B/C/A+ com ele falha lá na frente, depois de já ter
-// gasto transcriçêo e pontuaçêo. Avisar aqui é mais barato que descobrir no log.
+// A/B/C/N e o A+ dependem de classificação visual por modelo. O slot 'local' só distingue
+// "tem rosto" de "não tem" — pedir B/C/A+ com ele falha lá na frente, depois de já ter
+// gasto transcrição e pontuação. Avisar aqui é mais barato que descobrir no log.
 const DESC = {
   A: 'Condensa o vídeo mantendo a <b>fala original</b> — a voz de quem gravou. Roda de graça no slot visual.',
-  N: 'Mantém o <b>vídeo inteiro</b> na tela e regrava o áudio como narraçêo fluente, ligando os saltos do corte. Nêo filtra imagem.',
-  B: 'Descarta o apresentador: só <b>slide, demo de tela e gráfico</b>, com narraçêo regravada.',
+  N: 'Mantém o <b>vídeo inteiro</b> na tela e regrava o áudio como narração fluente, ligando os saltos do corte. Não filtra imagem.',
+  B: 'Descarta o apresentador: só <b>slide, demo de tela e gráfico</b>, com narração regravada.',
   C: 'O mais restrito — só <b>demo de tela e gráfico</b>, sem nem slide.'
 };
 function dica(){
   const m = $('modo').value, v = $('visual').value, sub = $('substituir').checked;
   const porModelo = v && v !== 'local';               // vazio = usa o config, que hoje é local
   let t = DESC[m];
-  if(sub) t += ' <b>A+</b>: troca o vídeo dos trechos de apresentador por ilustraçêo gerada (o áudio original continua).';
+  if(sub) t += ' <b>A+</b>: troca o vídeo dos trechos de apresentador por ilustração gerada (o áudio original continua).';
   const precisa = ['B','C'].includes(m) || sub;
   if(precisa && !porModelo)
-    t += ' <b>⚠ escolha Visual = glm</b> — com <code>local</code> isto falha: a detecçêo local nêo sabe o que é slide/demo/gráfico.';
+    t += ' <b>⚠ escolha Visual = glm</b> — com <code>local</code> isto falha: a detecção local não sabe o que é slide/demo/gráfico.';
   else if(porModelo)
-    t += ' Classificaçêo visual por modelo: +US$0,01 no total.';
+    t += ' Classificação visual por modelo: +US$0,01 no total.';
   $('dica').innerHTML = t;
 }
 ['modo','visual','substituir'].forEach(i => $(i).addEventListener('change', dica));
 dica();
 
 // ---- editor de corte -------------------------------------------------------
-// Edita o mesmo plan.json da seçêo 9 do README, pela tela. Só in/out e a inclusêo de cada
-// segmento (mais a manchete) sêo editáveis — o resto o servidor preserva do plano original.
+// Edita o mesmo plan.json da seção 9 do README, pela tela. Só in/out e a inclusão de cada
+// segmento (mais a manchete) são editáveis — o resto o servidor preserva do plano original.
 async function abrirEditor(id){
   const alvo = document.getElementById('editor');
   if(!alvo) return;
@@ -364,7 +239,45 @@ async function abrirEditor(id){
 }
 
 atualizar();
-setInterval(atualizar, 2000);
-</script>
-</body>
-</html>
+setInterval(atualizar, 2000); </script> <script> (function () {
+  try {
+    var DEF = { theme: 'papel', font: 'serif', fontScale: 100, lineWidth: 66 };
+    var p = {};
+    try { var raw = localStorage.getItem('arckhe.prefs');
+      if (raw) { var j = JSON.parse(raw); if (j && typeof j === 'object') p = j; } } catch (e) {}
+    var html = document.documentElement;
+    function set(k, v) { p[k] = v; try { localStorage.setItem('arckhe.prefs', JSON.stringify(p)); } catch (e) {} apply(); }
+    function apply() {
+      var t = p.theme || DEF.theme; if (t === 'dark') t = 'escuro';
+      var f = p.font || DEF.font; var s = p.fontScale || DEF.fontScale; var w = p.lineWidth || DEF.lineWidth;
+      html.setAttribute('data-theme', t);
+      try { html.style.colorScheme = (t === 'escuro') ? 'dark' : 'light'; } catch (e) {}
+      html.setAttribute('data-font', f);
+      html.setAttribute('data-fontscale', String(s));
+      html.setAttribute('data-line-width', String(w));
+      var sel = '[data-arckhe-set-theme],[data-arckhe-set-font],[data-arckhe-set-fontscale],[data-arckhe-set-linewidth]';
+      document.querySelectorAll(sel).forEach(function (b) {
+        var key, val;
+        if (b.hasAttribute('data-arckhe-set-theme')) { key = 'theme'; val = b.getAttribute('data-arckhe-set-theme'); }
+        else if (b.hasAttribute('data-arckhe-set-font')) { key = 'font'; val = b.getAttribute('data-arckhe-set-font'); }
+        else if (b.hasAttribute('data-arckhe-set-fontscale')) { key = 'fontScale'; val = b.getAttribute('data-arckhe-set-fontscale'); }
+        else { key = 'lineWidth'; val = b.getAttribute('data-arckhe-set-linewidth'); }
+        var cur = p[key] != null ? String(p[key]) : String(DEF[key]);
+        if (key === 'theme' && cur === 'dark') cur = 'escuro';
+        var on = cur === String(val);
+        b.setAttribute('aria-pressed', on ? 'true' : 'false');
+        b.classList.toggle('is-active', on);
+      });
+    }
+    document.addEventListener('click', function (e) {
+      var b = e.target.closest('[data-arckhe-set-theme],[data-arckhe-set-font],[data-arckhe-set-fontscale],[data-arckhe-set-linewidth]');
+      if (!b) return;
+      if (b.hasAttribute('data-arckhe-set-theme')) set('theme', b.getAttribute('data-arckhe-set-theme'));
+      else if (b.hasAttribute('data-arckhe-set-font')) set('font', b.getAttribute('data-arckhe-set-font'));
+      else if (b.hasAttribute('data-arckhe-set-fontscale')) set('fontScale', +b.getAttribute('data-arckhe-set-fontscale'));
+      else set('lineWidth', +b.getAttribute('data-arckhe-set-linewidth'));
+    });
+    apply();
+  } catch (err) {}
+})(); </script>
+</body> </html> 
