@@ -1,4 +1,4 @@
-[![arckhe-otimizevideo — ARCKHÉ AI](capa/capa.png)](https://linnoff88-dev.github.io/arckhe-otimizevideo/)
+[![arckhe-otimizevideo — ARCKHÉ AI](capa/capa.png)](https://linnoff88-dev.github.io/arckhe-otimizevideo/guia/)
 
 # otv — otimizevideo
 
